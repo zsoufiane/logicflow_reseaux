@@ -1,0 +1,33 @@
+! ============================================================
+! R2-Paris — Étape 3 : Routage dynamique RIPv2
+! ============================================================
+
+enable
+configure terminal
+
+router rip
+ version 2
+
+ ! Annonce le LAN Paris (192.168.10.64/27) dans RIP
+ network 192.168.10.64
+
+ ! Annonce le lien WAN (192.168.10.96/30) dans RIP
+ network 192.168.10.96
+
+ ! CRITIQUE : désactive la sommation automatique de classe
+ no auto-summary
+
+ ! Pas d'envoi de mises à jour RIP vers le LAN (sécurité)
+ passive-interface FastEthernet0/0
+
+ exit
+
+end
+
+! Vérification après convergence (~30 secondes)
+show ip route
+! Résultat attendu :
+! C    192.168.10.64/27 is directly connected, FastEthernet0/0
+! C    192.168.10.96/30 is directly connected, Serial0/0
+! R    192.168.10.0/26  [120/1] via 192.168.10.97, Serial0/0
+!      ↑ Route RIP vers Pantin — distance admin 120 / 1 saut

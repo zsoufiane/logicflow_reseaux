@@ -1,0 +1,35 @@
+! ============================================================
+! LogicFlow Solutions — SW-A-Pantin — Configuration
+! Cisco 2960-24TT | LAN Site A | IP gestion + PortFast
+! ============================================================
+
+enable
+configure terminal
+hostname SW-A-Pantin
+
+! ─── IP de gestion (VLAN 1) ─────────────────────────────────
+interface Vlan1
+ ip address 192.168.10.5 255.255.255.192
+ description Gestion_Switch_Pantin
+ no shutdown
+ exit
+
+! ─── Passerelle par défaut ──────────────────────────────────
+ip default-gateway 192.168.10.1
+
+! ─── Ports connectés aux PCs (PortFast) ─────────────────────
+! PortFast accélère la connexion des postes (évite le délai STP 30s)
+interface range FastEthernet0/1 - 5
+ description Postes_clients_Pantin
+ spanning-tree portfast
+ no shutdown
+ exit
+
+! ─── Port uplink vers R1 ────────────────────────────────────
+interface FastEthernet0/24
+ description Uplink_vers_R1-Pantin
+ no shutdown
+ exit
+
+end
+write memory

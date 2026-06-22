@@ -1,0 +1,34 @@
+! ============================================================
+! LogicFlow Solutions — SW-B-Paris — Configuration
+! Cisco 2960-24TT | LAN Site B | IP gestion + PortFast
+! ============================================================
+
+enable
+configure terminal
+hostname SW-B-Paris
+
+! ─── IP de gestion (VLAN 1) ─────────────────────────────────
+interface Vlan1
+ ip address 192.168.10.68 255.255.255.224
+ description Gestion_Switch_Paris
+ no shutdown
+ exit
+
+! ─── Passerelle par défaut ──────────────────────────────────
+ip default-gateway 192.168.10.65
+
+! ─── Ports connectés aux PCs (PortFast) ─────────────────────
+interface range FastEthernet0/1 - 5
+ description Postes_clients_Paris
+ spanning-tree portfast
+ no shutdown
+ exit
+
+! ─── Port uplink vers R2 ────────────────────────────────────
+interface FastEthernet0/24
+ description Uplink_vers_R2-Paris
+ no shutdown
+ exit
+
+end
+write memory

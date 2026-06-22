@@ -1,0 +1,29 @@
+! ============================================================
+! R1-Pantin — Étape 2 : Service DHCP — Pool LAN_Pantin
+! Réseau : 192.168.10.0/26 | Plage : .11 → .62
+! ============================================================
+
+enable
+configure terminal
+
+! Exclusions : adresses réservées aux équipements réseau
+! .1 = Gateway R1 | .2–.10 = réservé serveurs/infra
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+
+! Pool DHCP pour les postes clients du LAN Pantin
+ip dhcp pool LAN_Pantin
+ network 192.168.10.0 255.255.255.192
+ default-router 192.168.10.1
+ dns-server 8.8.8.8 1.1.1.1
+ domain-name logicflow.local
+ lease 8
+ exit
+
+end
+
+! Vérification
+show ip dhcp pool
+! Affiche les stats du pool (nombre d'adresses disponibles/attribuées)
+
+show ip dhcp binding
+! Liste les baux actifs (IP ↔ MAC ↔ expiration)

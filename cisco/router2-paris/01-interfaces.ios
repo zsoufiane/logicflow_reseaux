@@ -1,0 +1,30 @@
+! ============================================================
+! R2-Paris — Étape 1 : Configuration des interfaces
+! ============================================================
+
+enable
+configure terminal
+hostname R2-Paris
+enable secret Cisco2026!
+
+! Interface LAN — Passerelle du réseau 192.168.10.64/27
+interface FastEthernet0/0
+ ip address 192.168.10.65 255.255.255.224
+ description LAN_Paris_SR2
+ no shutdown
+ exit
+
+! Interface WAN série — Côté DTE (PAS de clock rate)
+interface Serial0/0
+ ip address 192.168.10.98 255.255.255.252
+ description WAN_vers_R1_Pantin
+ no shutdown
+ exit
+
+end
+
+! Vérification
+show ip interface brief
+! Résultat attendu :
+! FastEthernet0/0   192.168.10.65  YES manual  up    up
+! Serial0/0         192.168.10.98  YES manual  up    up

@@ -1,0 +1,52 @@
+! ============================================================
+! LogicFlow Solutions — R2-Paris — Configuration complète
+! BTS SIO SISR — Session 2026 | Soufiane ZOUGAGH
+! Rôle : Routeur Site B (Paris) | DTE | DHCP + RIPv2
+! ============================================================
+
+enable
+configure terminal
+
+! ─── Nom d'hôte ────────────────────────────────────────────
+hostname R2-Paris
+enable secret Cisco2026!
+
+! ─── Interface LAN Paris (SR2 — 192.168.10.64/27) ──────────
+interface FastEthernet0/0
+ ip address 192.168.10.65 255.255.255.224
+ description LAN_Paris_SR2
+ no shutdown
+ exit
+
+! ─── Interface WAN série (SR3 — 192.168.10.96/30 — DTE) ────
+! ATTENTION : PAS de clock rate sur R2 (côté DTE)
+interface Serial0/0
+ ip address 192.168.10.98 255.255.255.252
+ description WAN_vers_R1_Pantin
+ no shutdown
+ exit
+
+! ─── DHCP Pool LAN_Paris ────────────────────────────────────
+! Exclusions : .65 à .70 réservés aux équipements réseau
+ip dhcp excluded-address 192.168.10.65 192.168.10.70
+
+ip dhcp pool LAN_Paris
+ network 192.168.10.64 255.255.255.224
+ default-router 192.168.10.65
+ dns-server 8.8.8.8 1.1.1.1
+ domain-name logicflow.local
+ lease 8
+ exit
+
+! ─── Routage dynamique RIPv2 ────────────────────────────────
+router rip
+ version 2
+ network 192.168.10.64
+ network 192.168.10.96
+ no auto-summary
+ passive-interface FastEthernet0/0
+ exit
+
+! ─── Sauvegarde ─────────────────────────────────────────────
+end
+write memory

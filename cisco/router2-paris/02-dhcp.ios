@@ -1,0 +1,26 @@
+! ============================================================
+! R2-Paris — Étape 2 : Service DHCP — Pool LAN_Paris
+! Réseau : 192.168.10.64/27 | Plage : .71 → .94
+! ============================================================
+
+enable
+configure terminal
+
+! Exclusions : adresses réservées aux équipements réseau
+! .65 = Gateway R2 | .66–.70 = réservé serveurs/infra
+ip dhcp excluded-address 192.168.10.65 192.168.10.70
+
+! Pool DHCP pour les postes clients du LAN Paris
+ip dhcp pool LAN_Paris
+ network 192.168.10.64 255.255.255.224
+ default-router 192.168.10.65
+ dns-server 8.8.8.8 1.1.1.1
+ domain-name logicflow.local
+ lease 8
+ exit
+
+end
+
+! Vérification
+show ip dhcp pool
+show ip dhcp binding

@@ -1,0 +1,32 @@
+! ============================================================
+! R1-Pantin — Étape 1 : Configuration des interfaces
+! ============================================================
+
+enable
+configure terminal
+hostname R1-Pantin
+enable secret Cisco2026!
+
+! Interface LAN — Passerelle du réseau 192.168.10.0/26
+interface FastEthernet0/0
+ ip address 192.168.10.1 255.255.255.192
+ description LAN_Pantin_SR1
+ no shutdown
+ exit
+
+! Interface WAN série — Côté DCE (obligatoire : clock rate)
+! R1 est DCE car il porte le câble DCE (flèche d'horloge dans Packet Tracer)
+interface Serial0/0
+ ip address 192.168.10.97 255.255.255.252
+ description WAN_vers_R2_Paris
+ clock rate 64000
+ no shutdown
+ exit
+
+end
+
+! Vérification
+show ip interface brief
+! Résultat attendu :
+! FastEthernet0/0   192.168.10.1   YES manual  up    up
+! Serial0/0         192.168.10.97  YES manual  up    up
